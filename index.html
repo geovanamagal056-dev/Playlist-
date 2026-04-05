@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Universo 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: radial-gradient(circle at bottom, #020024, #090979, #000);
+}
+
+/* ESTRELAS */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 3px 3px;
+    animation: moveStars 120s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes moveStars {
+    from {transform: translate(0,0);}
+    to {transform: translate(-500px, -500px);}
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 28px;
+    color: #d8b4fe;
+    text-shadow: 0 0 15px #a855f7;
+}
+
+/* PLAYLIST */
+.playlist {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    padding: 10px;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.music-title {
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: bold;
+    color: #e9d5ff;
+}
+
+.lyric {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* BOTÃO */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #a855f7;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 18px;
+    color: white;
+    box-shadow: 0 0 15px #a855f7;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #c084fc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1>🌌 Meu Universo 🌌</h1>
+
+<div class="playlist">
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/3/3e/Cigarettes_After_Sex_-_Cry.png">
+<div class="music-title">Sweet</div>
+<div class="lyric">You're the only good thing...</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/6/6e/Unchained_Melody.jpg">
+<div class="music-title">Unchained Melody</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/5/55/Scorpions_-_Crazy_World.jpg">
+<div class="music-title">You & I</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/e/e0/Stephen_Sanchez.jpg">
+<div class="music-title">Be More</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/8/8b/AM_album_cover.png">
+<div class="music-title">I Wanna Be Yours</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/2/22/Lana_Del_Rey_-_Ultraviolence.png">
+<div class="music-title">Black Beauty</div>
+</div>
+
+</div>
+
+<button class="music-btn" onclick="toggleMusic()">🎶</button>
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<footer>
+"No silêncio do universo, você é minha única melodia."
+</footer>
+
+<script>
+function toggleMusic() {
+let music = document.getElementById("music");
+music.paused ? music.play() : music.pause();
+}
+</script>
+
+</body>
+  </html>
